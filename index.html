@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Счётчик посещений</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #fff;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 35%, #263b67 0, #151d31 38%, #0b101b 78%);
+    }
+    main { text-align: center; }
+    .count {
+      font-size: clamp(76px, 19vw, 170px); font-weight: 800;
+      line-height: 1; letter-spacing: -0.07em;
+      font-variant-numeric: tabular-nums;
+      color: #f7f9ff;
+      text-shadow: 0 0 48px #7195ff55;
+    }
+    .count.loading { opacity: .5; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="count loading" id="count">…</div>
+  </main>
+  <script>
+    fetch("/api/count", { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("Не удалось загрузить счётчик");
+        return response.json();
+      })
+      .then(data => {
+        const el = document.getElementById("count");
+        el.textContent = new Intl.NumberFormat("ru-RU").format(data.count);
+        el.classList.remove("loading");
+      })
+      .catch(() => {
+        document.getElementById("count").textContent = "—";
+      });
+  </script>
+</body>
+</html>
