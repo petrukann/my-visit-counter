@@ -10,7 +10,7 @@ const dataFile = path.join(dataDir, "count.txt");
 fs.mkdirSync(dataDir, { recursive: true });
 if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, "0");
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 
 app.get("/api/count", (req, res) => {
   let count = Number(fs.readFileSync(dataFile, "utf8")) || 0;
